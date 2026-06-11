@@ -90,4 +90,3 @@ techfest-3d-experience/
 - GitHub: [https://github.com/SyedAsif7](https://github.com/SyedAsif7)
 - LinkedIn: [https://www.linkedin.com/in/the-syed-asif](https://www.linkedin.com/in/the-syed-asif)
 
-Built with ❤️ for Techfest, IIT Bombay
