@@ -5,15 +5,16 @@ An immersive 3D interactive experience for Techfest, IIT Bombay - Asia's largest
 ## Features
 
 - **Immersive 3D Scroll Experience**: Smooth scroll-controlled animations using React Three Fiber & Drei
-- **Interactive 3D Objects**: Rotating Cyber-Core with orbital elements, floating geometry, and dynamic text
-- **Modern UI/UX**: Glassmorphism design, Framer Motion animations, and elegant hover effects
+- **Interactive 3D Objects**: Rotating Cyber-Core with orbital elements, floating geometry, and dynamic 3D text
+- **Modern UI/UX**: Glass-morphism design, Framer Motion animations, and elegant hover effects
 - **Comprehensive Content**:
   - Techfest history timeline
-  - International Robowars section
-  - Global competitions arena
-  - Innovation & TechExpo highlights
-  - Technoholix entertainment & social initiatives
-  - Virtual Ed-Conclave & global partners
+  - Distinguished Lectures
+  - International Robowars
+  - Global Competitions
+  - Ed-Conclave
+  - Social Initiatives
+  - Global Partners
 
 ## Tech Stack
 
@@ -22,6 +23,7 @@ An immersive 3D interactive experience for Techfest, IIT Bombay - Asia's largest
 - **Framer Motion** - Animations
 - **Tailwind CSS** - Styling
 - **Vite** - Build tool
+- **Lucide React** - Icons
 
 ## Getting Started
 
@@ -32,23 +34,23 @@ An immersive 3D interactive experience for Techfest, IIT Bombay - Asia's largest
 
 ### Installation
 
-1. **Clone the repository**
+1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
-   cd Build_in_3D
+   git clone https://github.com/SyedAsif7/techfest-3d-experience.git
+   cd techfest-3d-experience
    ```
 
-2. **Install dependencies**
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-3. **Run the development server**
+3. Run development server:
    ```bash
    npm run dev
    ```
 
-4. **Open your browser** and visit `http://localhost:5173`
+4. Open your browser and visit: `http://localhost:5173`
 
 ### Build for Production
 
@@ -61,7 +63,7 @@ The production build will be created in the `dist/` directory.
 ## Project Structure
 
 ```
-Build_in_3D/
+techfest-3d-experience/
 ├── src/
 │   ├── components/
 │   │   ├── three/          # 3D scene components
@@ -79,17 +81,13 @@ Build_in_3D/
 │   └── index.css           # Global styles
 ├── index.html
 ├── package.json
-├── vite.config.js
 └── tailwind.config.js
 ```
 
-## Submission
+## Author
 
-This project is ready for submission! You can:
-
-1. **Screen Recording**: Record the live website at `http://localhost:5173/` and share on Google Drive
-2. **GitHub Repo**: Push the code to GitHub and share the link
-
----
+**Syed Asif**
+- GitHub: [https://github.com/SyedAsif7](https://github.com/SyedAsif7)
+- LinkedIn: [https://www.linkedin.com/in/the-syed-asif](https://www.linkedin.com/in/the-syed-asif)
 
 Built with ❤️ for Techfest, IIT Bombay

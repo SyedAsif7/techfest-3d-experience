@@ -6,77 +6,96 @@ export default function UIContent() {
   return (
     <div className="w-full text-white selection:bg-blue-500/30">
       {/* Hero Section */}
-      <section className="h-screen flex flex-col items-center justify-center relative overflow-hidden">
+      <section id="hero" className="h-screen flex flex-col items-center justify-center relative overflow-hidden">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="z-10 text-center space-y-4 px-6"
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="z-10 text-center space-y-8 px-6"
         >
-          <h1 className="text-[10vw] font-black tracking-tighter leading-none uppercase mix-blend-difference">
-            Techfest<span className="text-blue-500">.</span>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="inline-block px-6 py-2 rounded-full bg-white/5 border border-blue-500/30"
+          >
+            <span className="text-xs font-bold tracking-[0.4em] uppercase text-blue-300">Est. 1998 • IIT Bombay</span>
+          </motion.div>
+
+          <h1 className="text-[8vw] md:text-[10vw] font-black leading-none">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">
+              Techfest
+            </span>
+            <span className="text-blue-500">.</span>
           </h1>
-          <p className="text-lg md:text-xl font-medium tracking-[0.5em] uppercase text-blue-400/80">
-            IIT Bombay
-          </p>
-          <p className="text-sm md:text-base font-light tracking-widest uppercase text-blue-100/40">
+          
+          <p className="text-xl md:text-2xl font-light tracking-[0.3em] uppercase text-blue-200/90">
             Asia's Largest Science & Technology Festival
           </p>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="flex gap-4 justify-center"
+          >
+            <button 
+              onClick={() => {
+                const el = document.getElementById('robowars');
+                el?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full font-bold tracking-widest uppercase hover:from-blue-500 hover:to-cyan-500 transition-all hover:scale-105 shadow-[0_0_30px_rgba(59,130,246,0.4)]"
+            >
+              Explore Robowars
+            </button>
+            <a 
+              href="https://techfest.org" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-8 py-4 border border-white/20 rounded-full font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-all"
+            >
+              Visit Portal
+            </a>
+          </motion.div>
         </motion.div>
-        <div className="absolute bottom-10 animate-bounce">
-          <div className="w-px h-20 bg-gradient-to-b from-transparent via-blue-500 to-transparent" />
-        </div>
+
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: [0.3, 0.6, 0.3] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="absolute bottom-10 flex flex-col items-center gap-2"
+        >
+          <p className="text-xs tracking-[0.3em] uppercase text-blue-300/70">Scroll to Explore</p>
+          <div className="w-px h-12 bg-gradient-to-b from-transparent via-blue-500 to-transparent" />
+        </motion.div>
       </section>
 
-      {/* About Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      {/* Lectures Section */}
+      <section id="lectures" className="h-screen flex items-center justify-center px-6">
+        <div className="w-full max-w-6xl text-center space-y-12">
           <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="space-y-6"
+            initial={{ opacity: 0, y: 30 }} 
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="space-y-4"
           >
-            <h2 className="text-5xl font-bold leading-tight uppercase tracking-tighter">Asia's <br/>Largest <br/>Tech Fest.</h2>
-            <div className="w-20 h-1 bg-blue-500" />
-            <p className="text-blue-400 font-bold tracking-widest uppercase text-sm">Est. 1998 | IIT Bombay</p>
-          </motion.div>
-          <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="space-y-6"
-          >
-            <p className="text-xl text-blue-100/60 leading-relaxed font-light">
-              Started in 1998 to provide a platform for the Indian student community, Techfest has grown into a global phenomenon with a footfall of <span className="text-white font-bold">1.8 lakhs+</span>.
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter">Distinguished <span className="text-blue-400">Lectures</span></h2>
+            <p className="text-blue-200/60 max-w-2xl mx-auto text-lg">
+              Featuring Nobel Laureates, Heads of State, and Pioneering Innovators from around the globe.
             </p>
-            <div className="flex gap-4">
-              <div className="px-4 py-2 border border-white/10 rounded-full text-xs font-bold tracking-widest uppercase bg-white/5">29 Years</div>
-              <div className="px-4 py-2 border border-white/10 rounded-full text-xs font-bold tracking-widest uppercase bg-white/5">Global Reach</div>
-            </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Legacy Timeline Section */}
-      <section className="min-h-screen flex items-center justify-center px-6 py-20">
-        <div className="w-full max-w-5xl">
-          <h2 className="text-4xl font-black mb-16 uppercase tracking-tighter text-center">The Journey</h2>
-          <div className="space-y-12">
-            {Constants.TECHFEST_HISTORY.map((item, i) => (
+          
+          <div className="flex flex-wrap justify-center gap-4">
+            {Constants.DISTINGUISHED_GUESTS.map((guest, i) => (
               <motion.div 
-                key={i}
+                key={i} 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="flex flex-col md:flex-row gap-8 items-start border-l-2 border-blue-500/30 pl-8 relative"
+                className="px-6 py-3 rounded-full bg-gradient-to-r from-white/5 to-white/0 border border-white/10 text-sm font-medium text-blue-100/90 hover:text-white hover:border-blue-400/60 hover:bg-white/10 transition-all cursor-default"
               >
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
-                <div className="min-w-[120px]">
-                  <span className="text-3xl font-black text-blue-500">{item.year}</span>
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold uppercase tracking-tight">{item.theme}</h3>
-                  <p className="text-blue-100/50 leading-relaxed">{item.highlights}</p>
-                </div>
+                {guest}
               </motion.div>
             ))}
           </div>
@@ -84,70 +103,90 @@ export default function UIContent() {
       </section>
 
       {/* Robowars Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section id="robowars" className="h-screen flex items-center justify-center px-6">
+        <div className="w-full max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
               className="space-y-8"
             >
-              <h2 className="text-6xl font-black uppercase tracking-tighter leading-none">International <br/><span className="text-blue-500">Robowars.</span></h2>
-              <p className="text-xl text-blue-100/60 font-light leading-relaxed">
-                The grandest spectacle of sparks and steel. Asia's biggest combat robotics arena with 20,000+ spectators.
+              <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">
+                International <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Robowars</span>
+              </h2>
+              <p className="text-xl text-blue-100/70 font-light leading-relaxed">
+                The grandest spectacle of sparks and steel. Asia's biggest combat robotics arena with <span className="text-white font-semibold">20,000+ spectators</span>.
               </p>
-              <div className="flex gap-8">
+              <div className="flex gap-12">
                 <div>
-                  <div className="text-3xl font-black text-white">{Constants.ROBOWARS_STATS.prize}</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-blue-500">Prize Pool</div>
+                  <div className="text-4xl md:text-5xl font-black text-white">{Constants.ROBOWARS_STATS.prize}</div>
+                  <div className="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mt-2">Prize Pool</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-white">{Constants.ROBOWARS_STATS.audience}</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-blue-500">Live Audience</div>
+                  <div className="text-4xl md:text-5xl font-black text-white">{Constants.ROBOWARS_STATS.audience}</div>
+                  <div className="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 mt-2">Live Audience</div>
                 </div>
               </div>
             </motion.div>
-            <div className="grid grid-cols-2 gap-4">
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="grid grid-cols-2 gap-4"
+            >
               {Constants.ROBOWARS_STATS.categories.map((cat, i) => (
                 <motion.div 
                   key={i} 
-                  whileHover={{ scale: 1.05 }}
-                  className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col items-center justify-center group hover:bg-blue-500/10 transition-all"
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="p-8 rounded-3xl bg-gradient-to-br from-white/5 to-blue-500/5 border border-white/10 flex flex-col items-center justify-center hover:border-blue-500/40 hover:bg-white/10 transition-all shadow-[0_0_30px_rgba(59,130,246,0.1)]"
                 >
-                  <span className="text-2xl font-black text-blue-400 mb-1">{cat}</span>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/30">Weight Class</span>
+                  <span className="text-3xl font-black text-blue-300 mb-2">{cat}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Weight Class</span>
                 </motion.div>
               ))}
-              <div className="p-6 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex flex-col items-center justify-center">
-                <span className="text-2xl font-black text-white">Jio TV</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200">Official Broadcast</span>
+              <div className="p-8 rounded-3xl bg-gradient-to-br from-blue-600/20 to-cyan-600/20 border border-blue-500/40 flex flex-col items-center justify-center col-span-2">
+                <span className="text-3xl font-black text-white mb-2">Jio TV</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-200">Official Broadcast Partner</span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Global Arena Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl">
+      {/* Global Arena / Competitions Section */}
+      <section id="summit" className="h-screen flex items-center justify-center px-6">
+        <div className="w-full max-w-7xl">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-black uppercase tracking-tighter mb-4">The Global Arena</h2>
-            <p className="text-blue-100/40 tracking-widest uppercase text-sm">35,000+ Participants | 20+ Countries</p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 30 }} 
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4"
+            >
+              The Global <span className="text-blue-400">Arena</span>
+            </motion.h2>
+            <p className="text-blue-200/40 tracking-[0.4em] uppercase text-sm">35,000+ Participants • 20+ Countries</p>
           </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {Constants.COMPETITION_GENRES.map((genre, i) => (
               <motion.div 
                 key={i} 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="space-y-6"
+                transition={{ delay: i * 0.12 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -8 }}
+                className="p-8 rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-blue-500/30 transition-all"
               >
-                <h3 className="text-xl font-bold text-blue-500 border-b border-blue-500/30 pb-2 uppercase tracking-widest">{genre.title}</h3>
+                <h3 className="text-lg font-bold text-blue-400 uppercase tracking-[0.25em] pb-4 mb-4 border-b border-blue-500/20">{genre.title}</h3>
                 <ul className="space-y-3">
                   {genre.items.map((item, j) => (
-                    <li key={j} className="text-blue-100/70 hover:text-white transition-colors cursor-default flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500/50" />
+                    <li key={j} className="text-blue-100/70 hover:text-white transition-colors cursor-default flex items-center gap-3">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                       {item}
                     </li>
                   ))}
@@ -158,184 +197,99 @@ export default function UIContent() {
         </div>
       </section>
 
-      {/* Innovation Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="max-w-6xl w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <h2 className="text-6xl font-black uppercase tracking-tighter leading-none">Cutting Edge <br/><span className="text-blue-500">Innovation.</span></h2>
-              <p className="text-xl text-blue-100/60 font-light leading-relaxed">
-                International Exhibitions serve as a platform for 30+ countries to showcase advancements in robotics, AI, and aerospace.
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {Constants.EXHIBITION_HIGHLIGHTS.map((h, i) => (
-                  <motion.div 
-                    key={i} 
-                    whileHover={{ y: -5 }}
-                    className="p-4 rounded-xl bg-white/5 border border-white/10"
-                  >
-                    <h4 className="font-bold text-blue-400">{h.name}</h4>
-                    <p className="text-xs text-blue-100/40">{h.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-            <motion.div 
-              initial={{ opacity: 0, rotateY: 20 }}
-              whileInView={{ opacity: 1, rotateY: 0 }}
-              className="bg-gradient-to-br from-blue-600/20 to-transparent p-12 rounded-[3rem] border border-white/10 backdrop-blur-xl"
-            >
-              <h3 className="text-3xl font-bold mb-6 uppercase tracking-tight">TechExpo 2025</h3>
-              <p className="text-blue-100/70 mb-8 leading-relaxed">
-                A specialized pavilion focusing on early-stage commercial tech ventures. Hosted 20+ startups like Altered Security, Exzone, and Renaissance.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["Startups", "Enterprise Security", "Automation"].map(t => (
-                  <span key={t} className="px-3 py-1 rounded-full bg-blue-500/20 text-[10px] font-bold uppercase tracking-widest border border-blue-500/30">{t}</span>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Entertainment Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <h2 className="text-4xl font-black uppercase tracking-tighter">Technoholix</h2>
-            <p className="text-blue-100/60 leading-relaxed font-light">
-              The techno-cultural intersection. 3D mapping, pyrotechnics, and global headliners.
+      {/* Conclave (Ed-Conclave) Section */}
+      <section id="conclave" className="h-screen flex items-center justify-center px-6">
+        <div className="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <motion.div 
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none">
+              Virtual <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Ed-Conclave</span>
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full" />
+            <p className="text-xl text-blue-100/70 font-light leading-relaxed">
+              Guiding freshly JEE qualified students to make informed decisions. Reaching <span className="text-white font-semibold">50,000+ students annually</span>.
             </p>
-            <div className="grid grid-cols-1 gap-4">
-              {Constants.TECHNOHOLIX_HIGHLIGHTS.map((h, i) => (
-                <div key={i} className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-4 group hover:bg-white/10 transition-all">
-                  <div className="w-2 h-2 rounded-full bg-blue-500 mt-2" />
-                  <div>
-                    <h4 className="font-bold text-white uppercase tracking-tight">{h.name}</h4>
-                    <p className="text-xs text-blue-100/40">{h.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-8">
-            <h2 className="text-4xl font-black uppercase tracking-tighter">Ozone Zone</h2>
-            <p className="text-blue-100/60 leading-relaxed font-light">
-              On-the-spot amusement. Bringing world-first technical gadgetry to India.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {Constants.OZONE_TECH.map((t, i) => (
-                <div key={i} className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold tracking-widest uppercase flex items-center gap-2">
-                  {t.name} <span className="text-blue-500/50 text-[10px]">{t.year}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Social Impact Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl">
-          <h2 className="text-4xl font-black mb-12 uppercase tracking-tighter text-center">Social Initiatives</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Constants.SOCIAL_INITIATIVES.map((initiative, i) => (
-              <motion.div 
-                key={i} 
-                whileHover={{ y: -10 }}
-                className="p-10 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-blue-500/30 transition-all"
-              >
-                <h3 className="text-2xl font-black mb-4 text-blue-400 uppercase tracking-tighter">{initiative.name}</h3>
-                <p className="text-blue-100/60 leading-relaxed">{initiative.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Summit Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl">
-          <h2 className="text-4xl font-black mb-12 uppercase tracking-tighter text-center">International Summit</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {Constants.SUMMIT_TRACKS.map((track, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                className="p-8 rounded-[2.5rem] bg-gradient-to-br from-blue-600/10 to-transparent border border-white/5 hover:border-blue-500/30 transition-all"
-              >
-                <h3 className="text-2xl font-black mb-4 text-blue-400 uppercase tracking-tighter">{track.title}</h3>
-                <p className="text-blue-100/60 leading-relaxed font-light">{track.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Ed-Conclave Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <h2 className="text-5xl font-black uppercase tracking-tighter leading-none">Virtual <br/>Ed-Conclave.</h2>
-            <div className="w-20 h-1 bg-blue-500" />
-            <p className="text-xl text-blue-100/60 font-light leading-relaxed">
-              Helping freshly JEE qualified students make informed decisions with an annual reach of <span className="text-white font-bold">50,000+</span>.
-            </p>
-            <div className="grid grid-cols-2 gap-4">
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-br from-white/5 to-blue-500/5 border border-white/10 p-10 rounded-[2.5rem] backdrop-blur-xl"
+          >
+            <h3 className="text-2xl font-bold mb-8 uppercase tracking-[0.2em]">Keynote Sessions</h3>
+            
+            <div className="grid grid-cols-2 gap-4 mb-8">
               {Constants.ED_CONCLAVE_SPEAKERS.slice(0, 4).map((speaker, i) => (
-                <div key={i} className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
-                  <p className="text-xs font-bold text-blue-400 uppercase tracking-tighter">{speaker}</p>
+                <div key={i} className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20 hover:border-blue-400/40 hover:bg-blue-500/10 transition-all">
+                  <p className="text-xs font-bold text-blue-300 uppercase tracking-[0.2em]">{speaker}</p>
                 </div>
               ))}
             </div>
-          </div>
-          <div className="bg-white/5 border border-white/10 p-12 rounded-[3rem] backdrop-blur-xl">
-            <h3 className="text-2xl font-bold mb-6 uppercase tracking-tight">Keynote Sessions</h3>
-            <p className="text-blue-100/60 mb-8 leading-relaxed">
-              Keynote sessions followed by Q&A with Deans and HODs from prominent IITs including IIT Bombay, Delhi, Madras, and Kharagpur.
+
+            <p className="text-blue-100/60 leading-relaxed text-sm">
+              Deans and HODs from IIT Bombay, IIT Delhi, IIT Madras, and IIT Kharagpur share insights on engineering careers.
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Partners Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="w-full max-w-6xl">
-          <h2 className="text-4xl font-black mb-16 uppercase tracking-tighter text-center">Global Associates & Partners</h2>
+      <section id="partners" className="h-screen flex items-center justify-center px-6">
+        <div className="w-full max-w-7xl">
+          <h2 className="text-4xl md:text-6xl font-black mb-16 uppercase tracking-tighter text-center">
+            Global <span className="text-blue-400">Associates</span>
+          </h2>
+          
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {Constants.PARTNER_SECTORS.map((sector, i) => (
-              <div key={i} className="space-y-6">
-                <h3 className="text-xs font-bold text-blue-500 uppercase tracking-[0.3em] border-b border-blue-500/20 pb-4">{sector.category}</h3>
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="space-y-6"
+              >
+                <h3 className="text-xs font-bold text-blue-500 uppercase tracking-[0.35em] border-b border-blue-500/30 pb-4">{sector.category}</h3>
                 <div className="flex flex-wrap gap-2">
                   {sector.items.map((item, j) => (
-                    <span key={j} className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-medium text-blue-100/60 hover:text-white transition-colors">
+                    <span key={j} className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-medium text-blue-100/70 hover:text-white hover:border-blue-500/40 transition-colors cursor-default">
                       {item}
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="h-screen flex items-center justify-center px-6">
-        <div className="max-w-4xl text-center space-y-12">
-          <h2 className="text-4xl font-black uppercase tracking-tighter">Student Led. Professionally Executed.</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { val: "24", label: "Core Committee" },
-              { val: "800+", label: "Coordinators" },
-              { val: "2500+", label: "Ambassadors" },
-              { val: "29", label: "Years of Legacy" }
-            ].map((stat, i) => (
-              <div key={i} className="space-y-2">
-                <div className="text-4xl font-black text-blue-500">{stat.val}</div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-blue-100/40">{stat.label}</div>
-              </div>
+      {/* Initiatives Section */}
+      <section id="initiatives" className="min-h-screen flex items-center justify-center px-6 py-20">
+        <div className="w-full max-w-7xl">
+          <h2 className="text-4xl md:text-6xl font-black mb-16 uppercase tracking-tighter text-center">
+            Social <span className="text-blue-400">Initiatives</span>
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {Constants.SOCIAL_INITIATIVES.map((initiative, i) => (
+              <motion.div 
+                key={i} 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.12 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -12 }}
+                className="p-10 rounded-[2.5rem] bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-blue-500/30 hover:bg-white/5 transition-all shadow-[0_0_30px_rgba(59,130,246,0.08)]"
+              >
+                <h3 className="text-2xl font-black mb-4 text-blue-300 uppercase tracking-[0.25em]">{initiative.name}</h3>
+                <p className="text-blue-100/70 leading-relaxed">{initiative.desc}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -343,15 +297,29 @@ export default function UIContent() {
 
       {/* Footer / CTA */}
       <section className="h-screen flex flex-col items-center justify-center p-6 text-center">
-        <div className="space-y-8 max-w-2xl">
-          <h2 className="text-6xl font-black uppercase tracking-tighter leading-none">Join the <br/><span className="text-blue-500">Legacy.</span></h2>
-          <button className="px-12 py-5 bg-blue-600 rounded-full font-bold text-lg hover:bg-blue-500 transition-all hover:scale-105 shadow-[0_0_40px_rgba(37,99,235,0.3)] uppercase tracking-widest">
-            Register Now
-          </button>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="space-y-10 max-w-3xl"
+        >
+          <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">
+            Join the <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">Legacy.</span>
+          </h2>
+          
+          <a 
+            href="https://techfest.org" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="inline-block px-12 py-6 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full font-bold text-xl hover:from-blue-500 hover:to-cyan-500 transition-all hover:scale-105 shadow-[0_0_50px_rgba(37,99,235,0.4)] uppercase tracking-[0.3em]"
+          >
+            Visit Official Portal
+          </a>
+        </motion.div>
+        
         <footer className="absolute bottom-10 w-full flex flex-col items-center gap-4">
-          <div className="text-blue-100/20 text-[10px] tracking-[1em] uppercase">
-            Techfest IIT Bombay • Official Portal
+          <div className="text-blue-100/20 text-[11px] tracking-[0.4em] uppercase">
+            Techfest IIT Bombay • Official 3D Experience
           </div>
         </footer>
       </section>
